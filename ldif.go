@@ -139,7 +139,7 @@ func rowMap(headers, row []string) map[string]string {
 }
 
 // ====================================================================
-//  v1.1 — CSV/JSON directory input, roastable export, stale accounts,
+//  CSV/JSON directory input, roastable export, stale accounts,
 //         attack-path hints
 // ====================================================================
 

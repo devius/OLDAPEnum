@@ -141,7 +141,7 @@ func domainHowtoNotes() []Section {
 			"0x200000 USE_DES_KEY_ONLY",
 			"0x400000 DONT_REQ_PREAUTH (AS-REP roastable)",
 		}},
-		{Title: "v1.1 OFFLINE FLAGS", Lines: []string{
+		{Title: "OFFLINE FLAGS", Lines: []string{
 			"--input FILE     LDIF / CSV / JSON (auto-detected)",
 			"--roastable OUT  export AS-REP + Kerberoast accounts (feed OKerberang)",
 			"--stale N        flag accounts with lastLogon older than N days",

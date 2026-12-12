@@ -20,7 +20,7 @@ const TAGLINE = "LDAP/AD Enumerator"
 
 const SUBLINE = "Users · Groups · Computers · GPO · Trusts · ACLs · Kerberos attrs (offline)"
 
-const VERSION = "1.1"
+const VERSION = "1.0"
 
 const CATEGORY = "OAttack"
 
@@ -96,7 +96,7 @@ func main() {
 	}
 
 	in := firstNonEmpty(*flInput, *flPath)
-	// v1.1 sub-modes operate on the loaded directory.
+	// Sub-modes operate on the loaded directory.
 	if in != "" && (*flRoast || *flStale > 0 || *flPaths) {
 		dir, err := loadDirectory(in)
 		if err != nil {

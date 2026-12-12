@@ -106,19 +106,19 @@ func runSelfTest() int {
 	check("stripANSI removes colour", stripANSI(col("hi", CY)) == "hi")
 	check("visw counts runes", visw("abc") == 3)
 
-	// v1.1: CSV & JSON directory input parse to the same accounts as LDIF.
+	// CSV & JSON directory input parse to the same accounts as LDIF.
 	csvDir, eCSV := parseCSVDirectory("sam,uac,spn,class\nsvc,66048,MSSQLSvc/db:1433,user\nnoauth,4194816,,user\n")
 	check("parseCSVDirectory reads rows", eCSV == nil && len(csvDir.Accounts) == 2)
 	jsonDir, eJSON := parseJSONDirectory(`[{"sam":"svc","uac":66048,"spn":"MSSQLSvc/db:1433","class":"user"}]`)
 	check("parseJSONDirectory reads array", eJSON == nil && len(jsonDir.Accounts) == 1)
 	check("CSV account keeps SPN (service account)", csvDir.Accounts[0].ServiceAccount)
 
-	// v1.1: roastable export.
+	// Roastable export.
 	ro := exportRoastable(csvDir)
 	check("exportRoastable lists a kerberoast line", strings.Contains(ro, "kerberoast,svc"))
 	check("exportRoastable lists an asrep line", strings.Contains(ro, "asrep,noauth"))
 
-	// v1.1: stale detection (FILETIME + ISO).
+	// Stale detection (FILETIME + ISO).
 	oldFT := strconv.FormatInt((time.Now().AddDate(-2, 0, 0).Unix()+11644473600)*10000000, 10)
 	days, ok := staleDays(oldFT)
 	check("staleDays decodes a 2-year-old FILETIME", ok && days > 600)
@@ -127,7 +127,7 @@ func runSelfTest() int {
 	dISO, okISO := staleDays("2000-01-01")
 	check("staleDays parses an ISO date", okISO && dISO > 9000)
 
-	// v1.1: attack-path hints.
+	// Attack-path hints.
 	var privDir ldapDirectory
 	privDir.Accounts = []ldapAccount{{SAM: "svc_sql", ServiceAccount: true, SPNs: []string{"x"}, AdminCount: true}}
 	hints := attackPathHints(&privDir)
